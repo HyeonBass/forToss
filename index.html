@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>김호현 — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Space+Mono:wght@400;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0a0e1a;
+  --navy2: #0d1526;
+  --navy3: #111e35;
+  --card: #0f1a2e;
+  --border: #1e2f4a;
+  --accent: #00d4ff;
+  --accent2: #0088ff;
+  --gold: #f0c040;
+  --white: #f0f6ff;
+  --gray: #6b80a0;
+  --green: #00e5a0;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--navy);
+  color: var(--white);
+  font-family: 'Noto Sans KR', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--navy); }
+::-webkit-scrollbar-thumb { background: var(--accent2); border-radius: 2px; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.2rem 4rem;
+  background: rgba(10,14,26,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: 'Space Mono', monospace;
+  font-size: 1rem; color: var(--accent);
+  letter-spacing: 2px;
+}
+.nav-links { display: flex; gap: 2.5rem; }
+.nav-links a {
+  color: var(--gray); text-decoration: none;
+  font-size: 0.82rem; letter-spacing: 1px;
+  font-weight: 500; transition: color 0.2s;
+  text-transform: uppercase;
+}
+.nav-links a:hover { color: var(--accent); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 8rem 4rem 4rem;
+  position: relative; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 60% 60% at 80% 50%, rgba(0,136,255,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 20% 80%, rgba(0,212,255,0.05) 0%, transparent 60%);
+}
+.grid-overlay {
+  position: absolute; inset: 0; z-index: 0;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.hero-content { position: relative; z-index: 1; max-width: 700px; }
+.hero-tag {
+  display: inline-block;
+  background: rgba(0,212,255,0.1);
+  border: 1px solid rgba(0,212,255,0.3);
+  color: var(--accent); font-size: 0.75rem;
+  padding: 0.35rem 1rem; border-radius: 2px;
+  letter-spacing: 3px; text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  font-family: 'Space Mono', monospace;
+  animation: fadeUp 0.6s ease both;
+}
+.hero-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(5rem, 12vw, 9rem);
+  line-height: 0.9;
+  color: var(--white);
+  letter-spacing: 4px;
+  animation: fadeUp 0.6s 0.1s ease both;
+}
+.hero-name span { color: var(--accent); }
+.hero-title {
+  margin-top: 1.2rem;
+  font-size: 1.1rem; font-weight: 300;
+  color: var(--gray); letter-spacing: 1px;
+  animation: fadeUp 0.6s 0.2s ease both;
+}
+.hero-desc {
+  margin-top: 1.8rem;
+  font-size: 0.95rem; line-height: 1.9;
+  color: rgba(240,246,255,0.75);
+  max-width: 540px;
+  animation: fadeUp 0.6s 0.3s ease both;
+}
+.hero-stats {
+  margin-top: 3rem;
+  display: flex; gap: 2.5rem;
+  animation: fadeUp 0.6s 0.4s ease both;
+}
+.stat { text-align: left; }
+.stat-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 2.4rem; font-weight: 700;
+  color: var(--gold); line-height: 1;
+}
+.stat-label {
+  font-size: 0.72rem; color: var(--gray);
+  letter-spacing: 1px; margin-top: 0.3rem;
+  text-transform: uppercase;
+}
+.hero-cta {
+  margin-top: 3rem;
+  animation: fadeUp 0.6s 0.5s ease both;
+}
+.btn {
+  display: inline-block;
+  padding: 0.85rem 2.2rem;
+  border: 1px solid var(--accent2);
+  color: var(--accent); font-size: 0.82rem;
+  text-decoration: none; letter-spacing: 2px;
+  text-transform: uppercase;
+  font-family: 'Space Mono', monospace;
+  transition: all 0.25s;
+  position: relative; overflow: hidden;
+}
+.btn::before {
+  content: ''; position: absolute;
+  inset: 0; background: var(--accent2);
+  transform: translateX(-100%);
+  transition: transform 0.25s;
+  z-index: -1;
+}
+.btn:hover { color: var(--navy); }
+.btn:hover::before { transform: translateX(0); }
+
+/* SECTION BASE */
+section {
+  padding: 6rem 4rem;
+  max-width: 1100px; margin: 0 auto;
+}
+.section-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem; color: var(--accent);
+  letter-spacing: 4px; text-transform: uppercase;
+  margin-bottom: 0.6rem;
+}
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3.2rem; letter-spacing: 3px;
+  color: var(--white); line-height: 1;
+  margin-bottom: 3rem;
+}
+.section-title span { color: var(--accent); }
+
+/* TECH STACK */
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.2rem;
+}
+.tech-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 1.6rem 1.4rem;
+  position: relative; overflow: hidden;
+  transition: border-color 0.25s, transform 0.25s;
+  cursor: default;
+}
+.tech-card::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--accent2), var(--accent));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.3s;
+}
+.tech-card:hover { border-color: var(--accent2); transform: translateY(-3px); }
+.tech-card:hover::before { transform: scaleX(1); }
+.tech-name {
+  font-family: 'Space Mono', monospace;
+  font-size: 1rem; font-weight: 700;
+  color: var(--accent); margin-bottom: 0.5rem;
+}
+.tech-desc {
+  font-size: 0.78rem; color: var(--gray);
+  line-height: 1.6;
+}
+.tech-tag {
+  margin-top: 0.8rem;
+  display: inline-block;
+  font-size: 0.65rem; color: var(--accent2);
+  border: 1px solid rgba(0,136,255,0.3);
+  padding: 0.15rem 0.5rem;
+  font-family: 'Space Mono', monospace;
+  letter-spacing: 1px;
+}
+
+/* PROJECTS */
+.projects-list { display: flex; flex-direction: column; gap: 1.5rem; }
+
+.project-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 2rem 2.2rem;
+  display: grid;
+  grid-template-columns: 120px 1fr auto;
+  gap: 2rem; align-items: start;
+  transition: border-color 0.25s;
+  position: relative; overflow: hidden;
+}
+.project-card::after {
+  content: ''; position: absolute;
+  left: 0; top: 0; bottom: 0; width: 3px;
+  background: var(--accent2);
+  transform: scaleY(0); transform-origin: bottom;
+  transition: transform 0.3s;
+}
+.project-card:hover { border-color: rgba(0,136,255,0.4); }
+.project-card:hover::after { transform: scaleY(1); }
+
+.project-year {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem; color: var(--gray);
+  letter-spacing: 1px; padding-top: 0.15rem;
+}
+.project-client {
+  font-size: 0.7rem; color: var(--accent);
+  margin-top: 0.3rem; letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.project-name {
+  font-size: 1.15rem; font-weight: 700;
+  color: var(--white); margin-bottom: 0.6rem;
+}
+.project-detail {
+  font-size: 0.82rem; color: var(--gray);
+  line-height: 1.7;
+}
+.project-tags {
+  display: flex; flex-wrap: wrap; gap: 0.4rem;
+  margin-top: 0.9rem;
+}
+.tag {
+  font-size: 0.65rem; padding: 0.2rem 0.6rem;
+  border: 1px solid var(--border);
+  color: var(--gray); font-family: 'Space Mono', monospace;
+  letter-spacing: 0.5px;
+}
+.tag.accent { border-color: rgba(0,212,255,0.4); color: var(--accent); }
+.project-status {
+  font-size: 0.65rem; font-family: 'Space Mono', monospace;
+  color: var(--green); border: 1px solid rgba(0,229,160,0.3);
+  padding: 0.2rem 0.7rem; height: fit-content;
+  white-space: nowrap; letter-spacing: 1px;
+}
+.project-status.done { color: var(--gray); border-color: var(--border); }
+
+/* SKILLS DETAIL */
+.skills-block { display: flex; flex-direction: column; gap: 0.8rem; }
+.skill-row {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 1.5rem; align-items: start;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1rem;
+}
+.skill-row:last-child { border-bottom: none; }
+.skill-lang {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.85rem; font-weight: 700;
+  color: var(--accent); padding-top: 0.1rem;
+}
+.skill-items {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem;
+  font-size: 0.8rem; color: rgba(240,246,255,0.75);
+  line-height: 1.8;
+}
+.skill-items li { list-style: none; position: relative; padding-left: 0.9rem; }
+.skill-items li::before {
+  content: '▸'; position: absolute; left: 0;
+  color: var(--accent2); font-size: 0.7rem;
+}
+
+/* ABOUT */
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 3rem; align-items: start;
+}
+.about-text { font-size: 0.92rem; line-height: 2; color: rgba(240,246,255,0.8); }
+.about-text p + p { margin-top: 1rem; }
+.contact-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 1.8rem;
+}
+.contact-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem; color: var(--accent);
+  letter-spacing: 3px; text-transform: uppercase;
+  margin-bottom: 1.2rem;
+}
+.contact-item {
+  display: flex; gap: 0.8rem;
+  margin-bottom: 0.9rem; align-items: center;
+}
+.contact-label {
+  font-size: 0.7rem; color: var(--gray);
+  font-family: 'Space Mono', monospace;
+  width: 60px; letter-spacing: 1px;
+}
+.contact-val { font-size: 0.85rem; color: var(--white); }
+
+/* FOOTER */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 2rem 4rem;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer-copy {
+  font-size: 0.72rem; color: var(--gray);
+  font-family: 'Space Mono', monospace; letter-spacing: 1px;
+}
+.footer-tag {
+  font-size: 0.7rem; color: var(--accent2);
+  font-family: 'Space Mono', monospace; letter-spacing: 1px;
+}
+
+/* DIVIDER */
+.divider {
+  width: 100%; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+  margin: 0 auto;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal {
+  opacity: 0; transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  .hero { padding: 7rem 1.5rem 3rem; }
+  section { padding: 4rem 1.5rem; }
+  .project-card { grid-template-columns: 1fr; }
+  .about-grid { grid-template-columns: 1fr; }
+  footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">KHH.DEV</div>
+  <div class="nav-links">
+    <a href="#tech">기술스택</a>
+    <a href="#projects">프로젝트</a>
+    <a href="#detail">업무상세</a>
+    <a href="#about">소개</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Portfolio 2026</div>
+    <div class="hero-name">김<span>호</span>현</div>
+    <div class="hero-title">외환 트레이딩 시스템 개발자 · Full-Stack Engineer</div>
+    <p class="hero-desc">
+      KB ECM-FX, IBK FXON, NH FxAllOne 등 국내 주요 금융기관의 외환·채권·선물
+      트레이딩 시스템을 프론트엔드부터 백엔드까지 풀스택으로 개발·고도화해 왔습니다.
+    </p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">4</div>
+        <div class="stat-label">프로젝트</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3+</div>
+        <div class="stat-label">금융기관</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">5</div>
+        <div class="stat-label">기술 스택</div>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="#projects" class="btn">프로젝트 보기</a>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- TECH STACK -->
+<section id="tech">
+  <div class="section-label">Tech Stack</div>
+  <div class="section-title">기술 <span>스택</span></div>
+  <div class="tech-grid reveal">
+    <div class="tech-card">
+      <div class="tech-name">Python</div>
+      <div class="tech-desc">외환 트레이딩 UI 개발. 주문 유형별 로직 구현, 실시간 시세 화면 처리.</div>
+      <div class="tech-tag">Frontend</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-name">C++ / MFC</div>
+      <div class="tech-desc">Windows 클라이언트 개발. FormDesigner 툴 수정, 실시간 시세·주문내역 수신·가공.</div>
+      <div class="tech-tag">Client</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-name">Pro*C</div>
+      <div class="tech-desc">Linux 기반 백엔드 구현. 외환 자동매매 시스템(데몬 프로세스), 공통 업무 로직.</div>
+      <div class="tech-tag">Backend</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-name">Oracle / DB2</div>
+      <div class="tech-desc">외환 트레이딩 공통 업무 데이터 조회 및 처리. Linux/Pro*C 환경에서 운용.</div>
+      <div class="tech-tag">Database</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-name">Linux</div>
+      <div class="tech-desc">백엔드 운영 환경. 데몬 프로세스 운용, Shell 스크립트 기반 빌드 자동화.</div>
+      <div class="tech-tag">Server</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Projects</div>
+  <div class="section-title">주요 <span>프로젝트</span></div>
+  <div class="projects-list">
+
+    <div class="project-card reveal">
+      <div>
+        <div class="project-year">2022 / 2026~</div>
+        <div class="project-client">KB증권</div>
+      </div>
+      <div>
+        <div class="project-name">KB ECM-FX 트레이딩 시스템</div>
+        <div class="project-detail">
+          <b style="color:var(--accent);font-size:0.75rem;">2022</b> — 외환(FX) 트레이딩 시스템 주문 화면 개발<br>
+          <b style="color:var(--accent);font-size:0.75rem;">2026</b> — 고도화: 원화채권 주문 화면 개발, 원화채권 수익률 계산 로직 구현, 달러선물 화면 개발, 외환 자동매매 시스템 구현
+        </div>
+        <div class="project-tags">
+          <span class="tag accent">Python</span>
+          <span class="tag accent">Pro*C</span>
+          <span class="tag accent">MFC C++</span>
+          <span class="tag">자동매매</span>
+          <span class="tag">원화채권</span>
+          <span class="tag">달러선물</span>
+        </div>
+      </div>
+      <div class="project-status">진행중</div>
+    </div>
+
+    <div class="project-card reveal">
+      <div>
+        <div class="project-year">2023–2024</div>
+        <div class="project-client">IBK기업은행</div>
+      </div>
+      <div>
+        <div class="project-name">IBK FXON 외환 온라인 시스템</div>
+        <div class="project-detail">
+          외환 트레이딩 시스템 주문 화면 개발.<br>
+          공통 업무 로직 구현 및 로그인 업무 구현.
+        </div>
+        <div class="project-tags">
+          <span class="tag accent">Python</span>
+          <span class="tag accent">Oracle</span>
+          <span class="tag accent">Pro*C</span>
+          <span class="tag">공통 업무</span>
+          <span class="tag">로그인</span>
+        </div>
+      </div>
+      <div class="project-status done">완료</div>
+    </div>
+
+    <div class="project-card reveal">
+      <div>
+        <div class="project-year">2024–2025</div>
+        <div class="project-client">NH농협은행</div>
+      </div>
+      <div>
+        <div class="project-name">NH FxAllOne 외환 통합 시스템</div>
+        <div class="project-detail">
+          외환 트레이딩 시스템 주문 화면 개발.<br>
+          보안 요구사항에 따라 HTTP → HTTPS 보안 통신 전환.
+        </div>
+        <div class="project-tags">
+          <span class="tag accent">Python</span>
+          <span class="tag accent">MFC C++</span>
+          <span class="tag">HTTPS 전환</span>
+          <span class="tag">보안통신</span>
+        </div>
+      </div>
+      <div class="project-status done">완료</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- DETAIL -->
+<section id="detail">
+  <div class="section-label">Work Details</div>
+  <div class="section-title">업무 <span>상세</span></div>
+  <div class="skills-block reveal">
+
+    <div class="skill-row">
+      <div class="skill-lang">Python</div>
+      <ul class="skill-items">
+        <li>외환 트레이딩 시스템 프론트엔드 개발</li>
+        <li>사내 FormDesigner 툴 기반 UI 개발</li>
+        <li>실시간 시세 수신 및 화면 처리</li>
+        <li>실시간 주문내역 수신 및 표시</li>
+        <li>현물환·선물환·외환스왑·원화채권 등 주문 유형별 주문 로직 구현</li>
+        <li>공통 화면 개발</li>
+      </ul>
+    </div>
+
+    <div class="skill-row">
+      <div class="skill-lang">C++ (MFC)</div>
+      <ul class="skill-items">
+        <li>Windows 클라이언트 기반 사내 개발 툴(FormDesigner) 기능 수정</li>
+        <li>보안 요구사항에 따라 기존 HTTP 통신 기능을 HTTPS로 전환 (보안 통신 적용)</li>
+        <li>실시간 시세 수신 및 가공</li>
+        <li>실시간 주문내역 수신 및 가공</li>
+      </ul>
+    </div>
+
+    <div class="skill-row">
+      <div class="skill-lang">Oracle / DB2</div>
+      <ul class="skill-items">
+        <li>외환 트레이딩 시스템 공통 업무 데이터 처리</li>
+        <li>Linux / Pro*C 환경에서 사용</li>
+        <li>공통 업무 데이터 조회 및 처리</li>
+      </ul>
+    </div>
+
+    <div class="skill-row">
+      <div class="skill-lang">Pro*C</div>
+      <ul class="skill-items">
+        <li>Linux 기반 백엔드 업무 구현</li>
+        <li>공통 업무 로직 구현</li>
+        <li>로그인 업무 구현</li>
+        <li>외환 자동매매 시스템 구현 — 시장 환율 자동 조성, 포지션 자동 처리</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About</div>
+  <div class="section-title">자기 <span>소개</span></div>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>
+        저는 외환 트레이딩 시스템 개발 전문가로, KB ECM-FX, IBK FXON,
+        NH FxAllOne 등 국내 주요 금융기관의 트레이딩 시스템을 다수 개발·고도화하였습니다.
+      </p>
+      <p>
+        프론트엔드부터 백엔드까지 풀스택으로 시스템을 구축한 경험이 있으며,
+        Python 기반 주문 화면 및 UI 개발, MFC C++ 기반 실시간 시세 수신·가공,
+        Pro*C / Oracle 기반 리눅스 백엔드 구현 등 다양한 기술을 실무에서 활용해 왔습니다.
+      </p>
+      <p>
+        특히 KB ECM-FX 프로젝트에서는 데몬 프로세스 기반의 외환 자동매매 시스템을
+        직접 설계·구현하였으며, 시장 환율 자동 조성 및 포지션 자동 처리 기능을 통해
+        핵심 업무 자동화에 기여하였습니다.
+      </p>
+    </div>
+    <div class="contact-box">
+      <div class="contact-title">Contact</div>
+      <div class="contact-item">
+        <span class="contact-label">이름</span>
+        <span class="contact-val">김호현</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">직무</span>
+        <span class="contact-val">외환 트레이딩 시스템 개발</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">지원</span>
+        <span class="contact-val">토스증권 Internal System Engineer</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">취미</span>
+        <span class="contact-val">Bass 기타 연주 · 작곡<br>
+          <span style="font-size:0.75rem; color:var(--accent2);">96HH — Ashes</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-copy">© 2026 KIM HO HYEON. ALL RIGHTS RESERVED.</div>
+  <div class="footer-tag">TRADING SYSTEMS · FINTECH · FULLSTACK</div>
+</footer>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
